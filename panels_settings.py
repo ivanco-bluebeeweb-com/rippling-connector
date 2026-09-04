@@ -10,11 +10,7 @@ async def settings_panel(ctx) -> ui.UINode:
         submit_label="Disconnect Active Account",
         action=ui.Call("disconnect_rippling"),
         children=[
-            ui.Input(
-                name="connection_id",
-                label="Connection ID (leave empty for active)",
-                placeholder="e.g. conn_123"
-            )
+            ui.Input(param_name="connection_id", placeholder="e.g. conn_123")
         ]
     )
 

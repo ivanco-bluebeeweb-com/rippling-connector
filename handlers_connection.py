@@ -47,6 +47,7 @@ async def resolve_connection(ctx, connection_id: str = "") -> dict | None:
     data_model=ConnectParams
 )
 async def connect_rippling(params: ConnectParams, ctx) -> ActionResult[ConnectionRecord]:
+    """Connect your own Rippling account."""
     client = RipplingClient(api_token=params.api_token, base_url=params.base_url)
     await client.verify_auth()
     conns = await _load_connections(ctx)

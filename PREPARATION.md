@@ -1,22 +1,32 @@
 # Rippling Connector — Preparation
 
-## Product scope
-Build a secure Imperal connector for **Rippling** in **C28. Payroll & Benefits Administration**. The target is the maximum useful surface that the vendor officially exposes to a customer-authorized integration, not an inferred or scraped API.
+## Product Scope
+Build a comprehensive Imperal connector for **Rippling** (C28. Payroll & Benefits Administration). The integration connects directly to the official **Rippling Platform REST API** (`https://api.rippling.com`), providing workforce management across employees, departments, teams, work locations, and leave requests.
 
-## Delivery gates
-1. Validate the current official developer documentation and access prerequisites.
-2. Implement the supported authentication model and verify it with a harmless account/read operation.
-3. Implement documented read operations before write operations; isolate destructive and billing-impacting actions.
-4. Add onboarding and the planned UI before the panel implementation.
-5. Run syntax, manifest, secrets, pricing, post-audit and PST Part D checks before review.
+## Official API Specifications
+- **API Version:** Rippling Platform API (Base API) v1
+- **Base URL:** `https://api.rippling.com`
+- **Core Endpoints:**
+  - `GET /platform/api/me` — verify token privileges and account context
+  - `GET /platform/api/companies` — accessible legal entities
+  - `GET /platform/api/employees` — list active workers
+  - `GET /platform/api/employees/include_terminated` — list workers including terminated
+  - `GET /platform/api/employees/{id}` — worker details
+  - `GET /platform/api/departments` — organization departments
+  - `GET /platform/api/teams` — workforce teams
+  - `GET /platform/api/work_locations` — offices and remote locations
+  - `GET /platform/api/leave_requests` — PTO and leave requests
+  - `POST /platform/api/leave_requests/process` — approve or reject leave
+- **Authentication Model:** Bearer Token via `Authorization: Bearer <api_token>`
+- **Mandatory Requirements:**
+  - Strict error classification: HTTP 429 rate limits, HTTP 401/403 differentiation (Standard B8/B10).
+  - Sanitization of Bearer tokens in error traces (Standard B8).
+  - Multi-tenant connection tracking via `connection_id` (Standard B9).
 
-## Source to validate
-- Catalog source: https://www.rippling.com
-- This document is a discovery starting point, not evidence that every endpoint is publicly available.
-
-## Security baseline
-- Bring Your Own Credentials only; never commit credentials or response payloads containing secrets.
-- Store credentials in Imperal secrets storage, show only masked metadata, and support disconnect.
-- Use explicit connection selection where more than one account can exist.
-- Apply bounded pagination, timeouts, retry/backoff for documented rate limits, and typed upstream errors.
-- Label irreversible, money-moving, publishing, or access-changing operations clearly.
+## Delivery Gates
+1. [x] Official API discovery completed with Rippling Platform OpenAPI 3.2.0.
+2. [x] Platform endpoints and Bearer auth verified.
+3. [x] Five mandatory specification documents authored.
+4. [x] Client implemented with B8-B10 compliance, secret redaction, and 429/401 classification.
+5. [x] Panel sidebar implemented conforming to UI_INTERFACE_STANDARD.md.
+6. [x] Action prices calibrated per PRICING_POLICY.md.

@@ -14,11 +14,14 @@ def _settings_button() -> ui.UINode:
 
 def _help_modal() -> ui.UINode:
     return ui.Modal(
-        trigger=ui.Button("How do I set this up?", variant="ghost", size="sm"),
+        trigger=ui.Button("How do I connect Rippling?", variant="ghost", size="sm"),
         title="Connecting Rippling",
         children=[
             ui.Text(
-                "1. Sign in to your Rippling account and navigate to API/Integration or OAuth settings.\n2. Choose your preferred authentication method (OAuth SSO, API Key / Personal Token, or Client Credentials / Service Account).\n3. Authorize or enter your credentials above and click Connect.",
+                "1. Sign in to your Rippling admin console at app.rippling.com.\n"
+                "2. Navigate to Company Settings > Integrations / API Access.\n"
+                "3. Generate an API Token or install a custom app to get an OAuth Bearer Token.\n"
+                "4. Paste your API token above and click Connect Rippling.",
                 variant="body"
             )
         ]
@@ -32,76 +35,25 @@ async def rippling_sidebar(ctx, **kwargs) -> ui.UINode:
         align="stretch",
         children=[
             ui.Text("Rippling", variant="heading"),
-            ui.Stack(
-                direction="v",
-                gap=1,
-                align="stretch",
-                children=[
-                    ui.Text("Manage your Rippling connections and integrations.", variant="caption"),
-                ]
-            ),
+            ui.Text("Manage workforce, employees, departments, teams and leave requests via Rippling Platform REST API.", variant="caption"),
             ui.Divider(),
-            ui.Stack(
-                direction="v",
-                gap=2,
-                align="stretch",
+            ui.Form(
+                submit_label="Connect Rippling",
+                action=ui.Call("connect_rippling"),
                 children=[
-                    ui.Button(
-                        "Sign in with Rippling (OAuth / SSO)",
-                        variant="primary",
-                        size="sm",
-                        icon="login"
-                    ),
-                    ui.Divider(),
-                    ui.Text("Or connect via API Key or Service Account", variant="caption"),
-                    ui.Form(
-                        submit_label="Connect Rippling",
-                        action=ui.Call("connect_rippling"),
+                    ui.Stack(
+                        direction="v",
+                        gap=2,
+                        align="stretch",
                         children=[
-                            ui.Stack(
-                                direction="v",
-                                gap=2,
-                                align="stretch",
-                                children=[
-                                    ui.Stack(
-                                        direction="v",
-                                        gap=1,
-                                        align="stretch",
-                                        children=[
-                                            ui.Text("Authentication Method", variant="label"),
-                                            ui.Select(
-                                                param_name="auth_mode",
-                                                value="api_key",
-                                                options=[
-                                                    {"label": "API Key / Personal Access Token", "value": "api_key"},
-                                                    {"label": "OAuth 2.0 Bearer Token", "value": "oauth"},
-                                                    {"label": "Client Credentials (Service Account / Machine-to-Machine)", "value": "client_credentials"},
-                                                ]
-                                            ),
-                                        ]
-                                    ),
-                                    ui.Stack(
-                                        direction="v",
-                                        gap=1,
-                                        align="stretch",
-                                        children=[
-                                            ui.Text("Connection Label", variant="label"),
-                                            ui.Input(param_name="label", placeholder="e.g. Production Rippling"),
-                                        ]
-                                    ),
-                                    ui.Stack(
-                                        direction="v",
-                                        gap=1,
-                                        align="stretch",
-                                        children=[
-                                            ui.Text("API Key / Access Token", variant="label"),
-                                            ui.Input(param_name="api_key", placeholder="Paste API Key, Bearer or Access Token"),
-                                        ]
-                                    ),
-                                ]
-                            )
+                            ui.Text("Connection Label", variant="label"),
+                            ui.Input(param_name="label", placeholder="e.g. Acme Rippling HR"),
+                            ui.Text("API Token / OAuth Token", variant="label"),
+                            ui.Input(param_name="api_token", placeholder="Paste Rippling Bearer API Token"),
+                            ui.Text("API Base URL (optional)", variant="label"),
+                            ui.Input(param_name="base_url", placeholder="https://api.rippling.com"),
                         ]
-                    ),
+                    )
                 ]
             ),
             _help_modal(),

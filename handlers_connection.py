@@ -46,7 +46,7 @@ async def resolve_connection(ctx, connection_id: str = "") -> dict | None:
     effects=["create:connection"],
     data_model=ConnectParams
 )
-async def connect_rippling(params: ConnectParams, ctx) -> ActionResult[ConnectionRecord]:
+async def connect_rippling(ctx, params: ConnectParams) -> ActionResult[ConnectionRecord]:
     """Connect your own Rippling account."""
     client = RipplingClient(api_token=params.api_token, base_url=params.base_url)
     await client.verify_auth()
@@ -71,7 +71,7 @@ async def connect_rippling(params: ConnectParams, ctx) -> ActionResult[Connectio
     chain_callable=True,
     data_model=ConnectionList
 )
-async def list_connections(params: NoParams, ctx) -> ActionResult[ConnectionList]:
+async def list_connections(ctx, params: NoParams) -> ActionResult[ConnectionList]:
     """List connected accounts."""
     conns = await _load_connections(ctx)
     records = [ConnectionRecord(id=c["id"], label=c["label"], masked_key=_mask(c.get("api_token", "")), base_url=c.get("base_url", ""), is_active=c.get("is_active", False)) for c in conns]
@@ -86,7 +86,7 @@ async def list_connections(params: NoParams, ctx) -> ActionResult[ConnectionList
     effects=["delete:connection"],
     data_model=ConnectionIdParams
 )
-async def disconnect_rippling(params: ConnectionIdParams, ctx) -> ActionResult[DeleteResult]:
+async def disconnect_rippling(ctx, params: ConnectionIdParams) -> ActionResult[DeleteResult]:
     conns = await _load_connections(ctx)
     target = await resolve_connection(ctx, params.connection_id)
     if not target:

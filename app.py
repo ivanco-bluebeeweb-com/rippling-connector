@@ -25,3 +25,10 @@ async def health_check(ctx) -> dict:
         "healthy": True,
         "detail": f"{count} Rippling connection(s) configured." if count else "Not connected yet."
     }
+
+# Declared secrets (SDK 6.21.0 manifest parity)
+ext.secret(
+    name='rippling_connections',
+    description='Stored encrypted connections and credentials for rippling-connector',
+    required=False,
+)
